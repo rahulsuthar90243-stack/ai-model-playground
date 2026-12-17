@@ -1,19 +1,19 @@
 # AI Model Playground
 
-An Express and LangChain playground that uses Google's Gemini model to answer chat messages and provide a sample restaurant menu through a tool-calling agent.
+An Express and LangChain playground with a Gemini tool-calling chat server and standalone LangChain test scripts for Gemini and OpenAI.
 
 ## Features
 
-- Gemini 3.5 Flash chat responses
-- LangChain tool-calling agent
-- Restaurant menu tool for breakfast, lunch, and dinner
-- JSON chat API
-- Static web interface
+- Gemini 3.5 Flash chat server with a LangChain tool-calling agent
+- Restaurant menu tool (`breakfast`, `lunch`, `dinner`)
+- JSON chat API (`POST /api/chat`) and static web interface
+- Standalone LangChain test scripts for Gemini and OpenAI
 
 ## Requirements
 
 - Node.js
-- A Google Gemini API key
+- Google Gemini API key (`GOOGLE_API_KEY`)
+- OpenAI API key (`OPENAI_API_KEY`, for the OpenAI test script)
 
 ## Setup
 
@@ -27,15 +27,28 @@ An Express and LangChain playground that uses Google's Gemini model to answer ch
 
    ```env
    GOOGLE_API_KEY=your_google_api_key
+   OPENAI_API_KEY=your_openai_api_key
    ```
 
-3. Start the server:
+3. Run the project:
 
-   ```bash
-   npm run dev
-   ```
+   - Start the chat server (`http://localhost:5000`):
 
-4. Open `http://localhost:5000` in your browser.
+     ```bash
+     npm run dev
+     ```
+
+   - Run the OpenAI test script:
+
+     ```bash
+     npm start
+     ```
+
+   - Run the Gemini chain test script:
+
+     ```bash
+     npm run start:gemini
+     ```
 
 ## Chat API
 
@@ -57,6 +70,8 @@ Example response:
 
 ## Project Structure
 
-- `server.js` - Express server, Gemini model, agent, and menu tool
-- `public/index.html` - Browser interface
+- `server.js` - Express server, Gemini 3.5 Flash agent, and menu tool
+- `public/index.html` - Browser chat interface
+- `LangChainTesting/chainGemini.ts` - Gemini 2.5 Flash `LLMChain` script
+- `LangChainTesting/chainOpenAi.js` - OpenAI `gpt-4o-mini` script
 - `.env` - API key configuration
